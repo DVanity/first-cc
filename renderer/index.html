@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Drag region for frameless window -->
+  <div class="title-bar">
+    <span class="app-title">🍅 番茄钟</span>
+  </div>
+
+  <div class="container">
+    <!-- Mode tabs -->
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="pomodoro">专注</button>
+      <button class="mode-tab" data-mode="shortBreak">短休息</button>
+      <button class="mode-tab" data-mode="longBreak">长休息</button>
+    </div>
+
+    <!-- Timer circle -->
+    <div class="timer-container">
+      <svg class="progress-ring" viewBox="0 0 280 280">
+        <circle class="progress-ring-bg" cx="140" cy="140" r="120"
+                fill="none" stroke-width="6" />
+        <circle class="progress-ring-fill" cx="140" cy="140" r="120"
+                fill="none" stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="753.98"
+                stroke-dashoffset="0"
+                transform="rotate(-90, 140, 140)" />
+      </svg>
+      <div class="timer-display">
+        <div class="timer-time" id="timerDisplay">25:00</div>
+        <div class="timer-status" id="timerStatus">就绪</div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="startBtn">开始</button>
+      <button class="btn btn-secondary" id="pauseBtn" disabled>暂停</button>
+      <button class="btn btn-ghost" id="resetBtn">重置</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-item">
+        <span class="stat-value" id="completedPomodoros">0</span>
+        <span class="stat-label">已完成</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="currentStreak">0</span>
+        <span class="stat-label">连续</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="totalMinutes">0</span>
+        <span class="stat-label">总分钟</span>
+      </div>
+    </div>
+    <!-- Keyboard shortcuts hint -->
+    <div class="shortcuts-hint">
+      <span>空格=暂停/继续</span>
+      <span>R=重置</span>
+      <span>1/2/3=切换模式</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
